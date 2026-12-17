@@ -349,10 +349,8 @@
     onEnter: (els) => gsap.fromTo(els, { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: "expo.out", stagger: 0.09, overwrite: true })
   });
   gsap.set(".fx", { opacity: 0 });
-  ScrollTrigger.batch(".cert", {
-    start: "top 92%", once: true,
-    onEnter: (els) => gsap.from(els, { x: 80, opacity: 0, duration: 1.2, ease: "expo.out", stagger: 0.08 })
-  });
+  // Certificates: the whole rail glides in once (cards themselves are never hidden)
+  gsap.from("#cert-rail", { x: 60, duration: 1.2, ease: "expo.out", clearProps: "transform", scrollTrigger: { trigger: "#cert-rail", start: "top 90%", once: true } });
 
   // Photo: gentle parallax inside its frame, frame scales in
   if (!about.classList.contains("no-photo")) {
