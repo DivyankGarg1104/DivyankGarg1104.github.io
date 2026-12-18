@@ -47,6 +47,20 @@
     <p class="about__p">${esc(A.vision)}</p>
     <ul class="mission">${A.mission.map((m) => `<li class="fx">${esc(m)}</li>`).join("")}</ul>`;
   const about = $("#about"), photo = $("#photo");
+  $("#profile-body").innerHTML = `
+    <h3 class="profile__name">${esc(P.name)}</h3>
+    <p class="profile__role">${esc(P.role)}</p>
+    <p class="profile__meta">${esc(P.location)}</p>
+    <p class="profile__open"><i></i>${esc(P.openTo)}</p>
+    <ul class="profile__facts">
+      <li><span>Experience</span>ZS Associates</li>
+      <li><span>Education</span>SRM Institute of Science and Technology</li>
+      <li><span>Building</span>CronHire</li>
+    </ul>
+    <div class="profile__links">
+      ${P.linkedin ? `<a class="btn btn--primary" href="${esc(P.linkedin)}" target="_blank" rel="noopener">Connect on LinkedIn ${icon.ext}</a>` : ""}
+      ${P.github ? `<a class="btn" href="${esc(P.github)}" target="_blank" rel="noopener">GitHub ${icon.ext}</a>` : ""}
+    </div>`;
   if (P.photo) {
     photo.addEventListener("error", () => { about.classList.add("no-photo"); window.ScrollTrigger && ScrollTrigger.refresh(); });
     photo.src = P.photo;
@@ -427,8 +441,11 @@
 
   // Photo: gentle parallax inside its frame, frame scales in
   if (!about.classList.contains("no-photo")) {
-    gsap.fromTo("#photo", { yPercent: -8 }, { yPercent: -18, ease: "none", scrollTrigger: { trigger: "#about-photo", start: "top bottom", end: "bottom top", scrub: true } });
-    gsap.from(".about__frame", { scale: 0.88, opacity: 0, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: "#about-photo", start: "top 85%" } });
+    gsap.fromTo("#banner", { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: { trigger: "#about-photo", start: "top bottom", end: "bottom top", scrub: true } });
+    const ptl = gsap.timeline({ scrollTrigger: { trigger: "#about-photo", start: "top 82%" }, defaults: { ease: "expo.out" } });
+    ptl.from("#about-photo", { y: 60, opacity: 0, duration: 1.3 })
+       .from(".profile__avatar", { scale: 0.6, opacity: 0, duration: 1.2 }, 0.25)
+       .from(".profile__body > *", { y: 18, opacity: 0, duration: 0.9, stagger: 0.06 }, 0.4);
   }
 
   const mm = gsap.matchMedia();

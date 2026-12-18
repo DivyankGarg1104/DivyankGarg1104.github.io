@@ -559,3 +559,27 @@ main, .nav { position: relative; z-index: 2; }
   .card__stackrow { grid-template-columns: 1fr; gap: .45rem; }
   .card__tagline { margin-top: -.5rem; }
 }
+
+/* ---------- Profile card (LinkedIn style) ---------- */
+.profile { border-radius: var(--r-l); overflow: hidden; background: rgba(10, 14, 24, .88); border: 1px solid var(--line);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); align-self: start; }
+.about__photo.profile::before { display: none; }
+.profile__banner { aspect-ratio: 3 / 1; overflow: hidden; border-bottom: 1px solid var(--line); }
+.profile__banner img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; will-change: transform; }
+.profile__avatar { width: clamp(7.5rem, 13vw, 9.5rem); aspect-ratio: 1; border-radius: 50%; margin: calc(clamp(7.5rem, 13vw, 9.5rem) / -2) 0 0 1.75rem;
+  position: relative; padding: 4px; background: var(--grad); box-shadow: 0 12px 40px rgba(0,0,0,.55); }
+.profile__avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 4px solid #0A0E18; display: block; }
+.profile__body { padding: 1rem 1.75rem 1.75rem; }
+.profile__name { font-size: clamp(1.6rem, 2.4vw, 2rem); letter-spacing: -0.03em; line-height: 1.1; }
+.profile__role { margin: .35rem 0 .15rem; font-size: 1.05rem; color: var(--text); }
+.profile__meta { color: var(--muted); font-size: .92rem; margin-bottom: .9rem; }
+.profile__open { display: inline-flex; align-items: center; gap: .55rem; font-size: .85rem; color: var(--teal);
+  padding: .4rem .8rem; border-radius: 999px; background: rgba(83,230,196,.08); border: 1px solid rgba(83,230,196,.25); margin-bottom: 1.25rem; }
+.profile__open i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); animation: ping 2.4s var(--ease) infinite; }
+.profile__facts { display: grid; gap: 0; margin-bottom: 1.4rem; }
+.profile__facts li { display: grid; grid-template-columns: 6.5rem 1fr; gap: .75rem; padding: .6rem 0; border-top: 1px solid var(--line); font-size: .93rem; }
+.profile__facts span { color: var(--muted); }
+.profile__links { display: flex; flex-wrap: wrap; gap: .6rem; }
+.profile__links .btn { padding: .7rem 1.1rem; font-size: .9rem; }
+@media (min-width: 861px) { .about { align-items: start; } .profile { position: sticky; top: 6rem; } }
+@media (max-width: 860px) { .about__photo.profile { max-width: 30rem; } }
