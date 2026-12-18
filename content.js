@@ -149,6 +149,24 @@ window.PORTFOLIO = {
 
   projects: [
     {
+      title: "CronHire",
+      kind: "Founder project, Udaivya Technologies",
+      dates: "2026",
+      status: "Launching",
+      problem:
+        "Job hunting means rewriting the same CV and cover letter for every role and losing track of applications. Recruiters, meanwhile, struggle to find candidates who are actually looking.",
+      approach: [
+        "Designed and built cronhire.com end to end using AI-assisted development.",
+        "Job seekers get AI job matching, a CV and cover letter tailored to each role, and an application tracker.",
+        "Employers and recruiters subscribe to find candidates who have opted in to be discovered.",
+        "Subscription plans (monthly to yearly) with Razorpay for India and Stripe for international customers in USD."
+      ],
+      outcome:
+        "A live SaaS job-search and hiring platform at cronhire.com, run under my company Udaivya Technologies and preparing for launch.",
+      tech: ["AI job matching", "Generative AI", "SaaS", "Subscriptions", "Razorpay", "Stripe"],
+      links: [{ label: "Visit cronhire.com", url: "https://cronhire.com" }]
+    },
+    {
       title: "Crime Analysis & Prediction System",
       kind: "Undergraduate capstone, team project",
       dates: "Jan 2024 to May 2024",
@@ -164,25 +182,7 @@ window.PORTFOLIO = {
         "A Django web app with login and an interactive map, using the Random Forest model to predict crime type from date, time and location. Built as an academic predictive-analytics project.",
       tech: ["Python", "Pandas", "Scikit-learn", "Random Forest", "GeoPandas", "Folium", "Django"],
       links: []
-    },
-    {
-      title: "Full-stack social media web app",
-      kind: "Personal build",
-      dates: "2026",
-      status: "In progress",
-      problem:
-        "A hands-on project to practise building and shipping a complete product, from authentication to file storage.",
-      approach: [
-        "FastAPI backend with PostgreSQL and JWT-based authentication.",
-        "React frontend.",
-        "Media storage on Amazon S3."
-      ],
-      outcome: "Core backend and auth are in place; the next stage is underway.",
-      tech: ["FastAPI", "React", "PostgreSQL", "AWS S3", "JWT"],
-      links: [],
-      hidden: false
-    }
-  ],
+    }  ],
 
   research: [
     {

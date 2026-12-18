@@ -104,16 +104,16 @@
 
     <!-- 8. Certificates -->
     <section class="certs" id="certificates" data-scene="2">
-      <div class="wrap certs__head">
-        <h2 class="h2 split">Certificates</h2>
-        <div class="chips-filter" id="cert-filters" role="group" aria-label="Filter certificates"></div>
-      </div>
-      <div class="certs__rail" id="cert-rail" tabindex="0" aria-label="Certificates, scroll sideways">
-        <ul class="certs__list" id="cert-list"></ul>
-      </div>
-      <div class="wrap certs__nav">
-        <button class="round" id="cert-prev" aria-label="Previous certificates"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="round" id="cert-next" aria-label="Next certificates"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="certs__pin">
+        <div class="wrap certs__head">
+          <h2 class="h2 split">Certificates</h2>
+          <p class="exp__count certs__count" aria-live="polite"><span id="cert-index">01</span> / <span id="cert-total">00</span></p>
+        </div>
+        <div class="wrap chips-filter certs__filters" id="cert-filters" role="group" aria-label="Filter certificates"></div>
+        <div class="certs__rail" id="cert-rail" aria-label="Certificates">
+          <ul class="certs__list" id="cert-list"></ul>
+        </div>
+        <div class="exp__bar wrap" aria-hidden="true"><i id="cert-bar"></i></div>
       </div>
     </section>
 

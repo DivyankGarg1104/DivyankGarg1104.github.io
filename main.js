@@ -94,7 +94,7 @@
           <p class="card__kind">${esc(p.kind)}${p.dates ? `, ${esc(p.dates)}` : ""}</p>
           <h3 class="card__title">${esc(p.title)}</h3>
         </div>
-        <span class="status ${p.status === "In progress" ? "status--live" : ""}">${esc(p.status)}</span>
+        <span class="status ${["In progress", "Launching", "Live"].includes(p.status) ? "status--live" : ""}">${esc(p.status)}</span>
       </header>
       <div class="card__story">
         <div><h4>Problem</h4><p>${esc(p.problem)}</p></div>
@@ -196,32 +196,32 @@
     if (window.__lenis) open ? window.__lenis.stop() : window.__lenis.start();
   });
 
-  // Cert filters
+  // Cert filters + counter
+  const rail = $("#cert-rail"), certList = $("#cert-list");
+  const visibleCards = () => $$("#cert-list .cert:not([hidden])");
+  const setCertCount = (i) => {
+    const n = visibleCards().length;
+    $("#cert-index").textContent = pad(Math.max(1, Math.min(n, i)));
+    $("#cert-total").textContent = pad(n);
+  };
+  setCertCount(1);
   $("#cert-filters").addEventListener("click", (ev) => {
     const b = ev.target.closest(".chip"); if (!b) return;
     $$("#cert-filters .chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     $$("#cert-list .cert").forEach((li) => (li.hidden = !(b.dataset.cat === "All" || li.dataset.cat === b.dataset.cat)));
-    $("#cert-rail").scrollTo({ left: 0 });
+    rail.scrollTo({ left: 0 });
+    setCertCount(1);
+    window.dispatchEvent(new CustomEvent("certs:filtered"));
   });
-  // Cert rail: buttons + drag
-  const rail = $("#cert-rail");
-  const stepW = () => ($(".cert:not([hidden])", rail)?.offsetWidth || 360) + 20;
-  $("#cert-prev").addEventListener("click", () => rail.scrollBy({ left: -stepW() }));
-  $("#cert-next").addEventListener("click", () => rail.scrollBy({ left: stepW() }));
-  let drag = null;
-  rail.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.target.closest("a,.copy,.linkbtn")) return; drag = { x: e.clientX, left: rail.scrollLeft, moved: false }; });
-  window.addEventListener("pointermove", (e) => {
-    if (!drag) return; const dx = e.clientX - drag.x;
-    if (Math.abs(dx) > 4) { drag.moved = true; rail.classList.add("is-drag"); }
-    rail.scrollLeft = drag.left - dx;
-  });
-  window.addEventListener("pointerup", () => {
-    if (!drag) return; rail.classList.remove("is-drag"); if (drag.moved) suppressClick = true;
-    const w = stepW(); rail.scrollTo({ left: Math.round(rail.scrollLeft / w) * w }); drag = null;
-  });
+  // Mobile: native swipe, update counter as you swipe
+  rail.addEventListener("scroll", () => {
+    const first = visibleCards()[0]; if (!first) return;
+    setCertCount(1 + Math.round(rail.scrollLeft / (first.offsetWidth + 16)));
+  }, { passive: true });
+
   // Certificate viewer
   const viewer = $("#viewer");
-  let vIndex = 0, suppressClick = false;
+  let vIndex = 0;
   const shown = () => $$("#cert-list .cert:not([hidden])").map((li) => +li.dataset.i).filter((i) => certs[i].image);
   function openCert(i) {
     const c = certs[i]; if (!c || !c.image) return;
@@ -262,8 +262,7 @@
 
   // Click anywhere on a card (except its links) to open it
   $("#cert-list").addEventListener("click", (ev) => {
-    if (suppressClick) { suppressClick = false; return; }
-    if (ev.target.closest("a, .copy")) return;
+        if (ev.target.closest("a, .copy")) return;
     const li = ev.target.closest(".cert"); if (li) openCert(+li.dataset.i);
   });
   // Research card button opens the matching certificate
@@ -412,8 +411,6 @@
     onEnter: (els) => gsap.fromTo(els, { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: "expo.out", stagger: 0.09, overwrite: true })
   });
   gsap.set(".fx", { opacity: 0 });
-  // Certificates: the whole rail glides in once (cards themselves are never hidden)
-  gsap.from("#cert-rail", { x: 60, duration: 1.2, ease: "expo.out", clearProps: "transform", scrollTrigger: { trigger: "#cert-rail", start: "top 90%", once: true } });
 
   // Photo: gentle parallax inside its frame, frame scales in
   if (!about.classList.contains("no-photo")) {
@@ -423,6 +420,7 @@
 
   const mm = gsap.matchMedia();
   mm.add("(min-width: 901px)", () => {
+    let cleanup = [];
     // Experience: vertical scroll drives horizontal slides
     const pin = $(".exp__pin"), bar = $("#exp-bar"), idx = $("#exp-index");
     const dist = () => track.scrollWidth - window.innerWidth;
@@ -442,6 +440,30 @@
         scrollTrigger: { trigger: sl, containerAnimation: tw, start: "left 95%", end: "left 55%", scrub: true } });
     });
 
+    // Certificates: same sideways scroll as Experience
+    const cpin = $(".certs__pin"), cbar = $("#cert-bar");
+    const cdist = () => Math.max(1, certList.scrollWidth - window.innerWidth);
+    const ctw = gsap.to(certList, {
+      x: () => -cdist(), ease: "none",
+      scrollTrigger: {
+        trigger: cpin, start: "top top", end: () => "+=" + Math.max(cdist(), window.innerHeight * 0.35), pin: true, scrub: 0.9,
+        invalidateOnRefresh: true, anticipatePin: 1,
+        onUpdate: (s) => {
+          cbar.style.transform = `scaleX(${s.progress})`;
+          const n = visibleCards().length;
+          setCertCount(1 + Math.floor(s.progress * n * 0.999));
+        }
+      }
+    });
+    const onFilter = () => {
+      const st = ctw.scrollTrigger, startY = st.start;
+      gsap.set(certList, { x: 0 });
+      ScrollTrigger.refresh();
+      if (window.__lenis) window.__lenis.scrollTo(startY, { immediate: true }); else window.scrollTo(0, startY);
+    };
+    window.addEventListener("certs:filtered", onFilter);
+    cleanup.push(() => window.removeEventListener("certs:filtered", onFilter));
+
     // Projects: earlier cards sink back as the next one slides over
     const cards = $$(".card");
     cards.forEach((c, i) => {
@@ -456,6 +478,7 @@
       b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * 0.25); yTo((e.clientY - r.top - r.height / 2) * 0.35); });
       b.addEventListener("pointerleave", () => { xTo(0); yTo(0); });
     });
+    return () => cleanup.forEach((f) => f());
   });
 
   // Recalculate once fonts and images settle
