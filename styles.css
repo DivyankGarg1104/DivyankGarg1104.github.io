@@ -583,3 +583,11 @@ main, .nav { position: relative; z-index: 2; }
 .profile__links .btn { padding: .7rem 1.1rem; font-size: .9rem; }
 @media (min-width: 861px) { .about { align-items: start; } .profile { position: sticky; top: 6rem; } }
 @media (max-width: 860px) { .about__photo.profile { max-width: 30rem; } }
+
+.card__callout { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; align-items: start; margin: 0 0 2rem; padding: 1.4rem 1.5rem;
+  border-radius: var(--r-m); background: linear-gradient(120deg, rgba(83,230,196,.10), rgba(109,124,255,.10)); border: 1px solid rgba(83,230,196,.3); }
+.card__callout-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--grad); }
+.card__callout-icon svg { width: 22px; height: 22px; fill: var(--bg); }
+.card__callout h4 { font-size: 1.1rem; letter-spacing: -0.015em; margin-bottom: .4rem; color: var(--text); }
+.card__callout p { margin: 0; color: #D3D9E3; font-size: .98rem; line-height: 1.6; max-width: 60rem; }
+@media (max-width: 560px) { .card__callout { grid-template-columns: 1fr; padding: 1.2rem; } }

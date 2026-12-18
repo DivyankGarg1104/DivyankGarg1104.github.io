@@ -150,58 +150,61 @@ window.PORTFOLIO = {
   projects: [
     {
       title: "CronHire",
-      kind: "AI job-search platform I designed and built",
+      kind: "AI job-search platform, built with AI as my coding partner",
       dates: "2026",
       status: "Live",
       featured: true,
       tagline:
-        "While job hunting myself, I was spending more time rewriting CVs, re-checking the same boards and tracking applications in spreadsheets than actually applying. So I built the tool I wished I had.",
+        "While job hunting myself, I was spending more time rewriting CVs, re-checking the same job boards and tracking applications in spreadsheets than actually applying. So I set out to build the tool I wished I had.",
+      callout: {
+        title: "Built with AI, learned by shipping",
+        text: "I didn't write CronHire line by line on my own. I built it with AI coding assistants: I decided what the product should do, how it should work for users, and what to build next, and used AI to help write, test and fix the code. Along the way I learned how a real product goes from an idea to a live website: planning features, setting up a server, connecting a domain, handling security and shipping updates safely."
+      },
       highlights: [
-        { value: "19", label: "job boards and career sites searched" },
-        { value: "8,000+", label: "automated tests" },
-        { value: "2", label: "products on one platform: job seekers and recruiters" }
+        { value: "19", label: "job boards and career sites in one place" },
+        { value: "2", label: "sides on one platform: job seekers and recruiters" },
+        { value: "Live", label: "at cronhire.com, with separate test and live versions" }
       ],
       sections: [
         {
           title: "Vision",
-          text: "Job searching should be about finding the right role, not about repetitive admin. CronHire gives every job seeker a smart, honest assistant that does the searching and paperwork, so they can spend their energy on applying and preparing."
+          text: "Job searching should be about finding the right role, not about repetitive admin. CronHire aims to be a helpful assistant that handles the searching and paperwork, so people can focus on applying and preparing."
         },
         {
           title: "Mission",
           list: [
-            "Bring postings from many sources into one place, without duplicates.",
-            "Score every job against the person's own profile, and explain why.",
-            "Write a tailored CV and cover letter for a role in one click.",
-            "Track every application from first look to outcome.",
-            "Help recruiters reach candidates who have chosen to be found."
+            "Bring jobs from many sites into one place, without duplicates.",
+            "Show how well each job matches a person's profile, and why.",
+            "Help create a tailored CV and cover letter for a role.",
+            "Keep track of every application in one place.",
+            "Help recruiters find candidates who want to be found."
           ]
         },
         {
           title: "What it does",
           list: [
-            "Searches 19 job boards and employer career sites on a schedule, collapses duplicates and scores each job for each user.",
-            "Uses AI to explain match scores, tailor CVs, draft cover letters, parse resumes and read employer replies.",
-            "A separate recruiter site (hire.cronhire.com) where verified employers post jobs, find opted-in candidates and track them to hire.",
-            "Subscription plans, accounts with Google or GitHub sign-in, and an admin console."
+            "Collects job postings from 19 job boards and company career pages.",
+            "Uses AI to explain job matches and draft tailored CVs and cover letters.",
+            "Tracks applications from saved to interview to outcome.",
+            "Has a separate recruiter side where employers can post jobs and find candidates."
           ]
         },
         {
-          title: "How I built it",
+          title: "What I learned",
           list: [
-            "Built end to end with AI as my pair programmer: I made the product, architecture and design decisions and used AI coding tools to move fast without cutting corners.",
-            "A multi-provider LLM router (Anthropic, Gemini, Groq and OpenAI-compatible APIs) where every AI feature has a non-AI fallback, so the product never breaks when a model is unavailable.",
-            "Local semantic matching with ONNX embeddings, with TF-IDF as a fallback, so matching costs nothing per request.",
-            "Runs on an Oracle Cloud arm64 VM in Docker, behind a Cloudflare Tunnel, with Cloudflare Access guarding the admin area.",
-            "Separate development and live environments, with CI that builds for both amd64 and arm64 and runs more than 8,000 tests."
+            "How to turn a personal problem into a product with clear features.",
+            "How to work with AI tools effectively: giving clear instructions, reviewing what they produce and testing it.",
+            "Putting a website live on a cloud server (Oracle Cloud) with Cloudflare for the domain and security.",
+            "Keeping a test version and a live version, so changes are checked before users see them.",
+            "Using AI models (LLM APIs) inside a product, with a simple backup when AI is unavailable."
           ]
         }
       ],
       stack: [
-        { group: "Backend", items: ["Python 3.11", "FastAPI", "SQLModel", "Alembic", "SQLite (WAL)", "APScheduler"] },
-        { group: "AI & matching", items: ["LLM APIs", "Anthropic", "Gemini", "Groq", "ONNX embeddings (fastembed)", "TF-IDF", "RapidFuzz"] },
-        { group: "Frontend", items: ["Server-rendered Jinja", "Vanilla JavaScript", "Custom CSS design system"] },
-        { group: "Cloud & DevOps", items: ["Oracle Cloud (arm64)", "Docker Compose", "Cloudflare Tunnel", "Cloudflare Access", "Caddy", "GitHub Actions"] },
-        { group: "Security", items: ["Argon2id passwords", "Google & GitHub OAuth", "Per-user data isolation"] }
+        { group: "Built with", items: ["Python", "FastAPI", "HTML, CSS & JavaScript"] },
+        { group: "AI", items: ["AI coding assistants", "LLM APIs"] },
+        { group: "Hosting", items: ["Oracle Cloud", "Cloudflare", "Docker"] },
+        { group: "Workflow", items: ["GitHub", "Test and live environments"] }
       ],
       links: [{ label: "Visit cronhire.com", url: "https://cronhire.com" }]
     },

@@ -103,6 +103,7 @@
   // Projects
   const projectBody = (p) => p.featured ? `
       ${p.tagline ? `<p class="card__tagline">${esc(p.tagline)}</p>` : ""}
+      ${p.callout ? `<div class="card__callout"><span class="card__callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 1.9 1.9.8-1.9.8L19 20.4l-.8-1.9-1.9-.8 1.9-.8z"/></svg></span><div><h4>${esc(p.callout.title)}</h4><p>${esc(p.callout.text)}</p></div></div>` : ""}
       ${p.highlights ? `<ul class="card__stats">${p.highlights.map((h) => `<li><b class="grad">${esc(h.value)}</b><span>${esc(h.label)}</span></li>`).join("")}</ul>` : ""}
       <div class="card__sections">
         ${(p.sections || []).map((sec) => `
