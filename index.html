@@ -146,9 +146,25 @@
     </section>
   </main>
 
-  <dialog class="viewer" id="viewer" aria-label="Certificate preview">
-    <button class="viewer__close" id="viewer-close" aria-label="Close preview">Close</button>
-    <img id="viewer-img" alt="">
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title" data-lenis-prevent>
+    <div class="viewer__top">
+      <div>
+        <p class="viewer__issuer" id="viewer-issuer"></p>
+        <h3 class="viewer__title" id="viewer-title"></h3>
+      </div>
+      <button class="round viewer__close" id="viewer-close" aria-label="Close certificate"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="viewer__body">
+      <div class="viewer__stage" id="viewer-stage">
+        <img id="viewer-img" alt="">
+        <button class="round viewer__nav viewer__nav--prev" id="viewer-prev" aria-label="Previous certificate"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="round viewer__nav viewer__nav--next" id="viewer-next" aria-label="Next certificate"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <aside class="viewer__side">
+        <div id="viewer-meta"></div>
+        <p class="viewer__count" id="viewer-count"></p>
+      </aside>
+    </div>
   </dialog>
 
   <script src="assets/vendor/gsap.min.js"></script>

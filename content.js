@@ -193,7 +193,8 @@ window.PORTFOLIO = {
       date: "22 March 2024",
       summary:
         "Presented research on analysing crime patterns with location-based data and the analytical methods used to understand their spatial distribution and trends.",
-      link: ""
+      link: "",
+      certificate: "assets/certificates/icair-conference.jpg"
     }
   ],
 
@@ -218,12 +219,14 @@ window.PORTFOLIO = {
 
   /*
     Certificates
-    category must be one of the names in certificateCategories below.
-    image: optional preview image  (assets/certificates/...)
-    file:  optional PDF            (assets/certificates/...)
-    verify: optional public verification link
+    - category: one of the names in certificateCategories
+    - image:    preview shown on the card and in the viewer (assets/certificates/...)
+    - file:     original PDF, opened with "Open PDF"     (assets/certificates/...)
+    - verify:   public verification link
+    - ids:      codes visitors can copy, e.g. [{ label: "Certificate no.", value: "123" }]
+    Cards appear in the order listed here.
   */
-  certificateCategories: ["Machine learning", "Data visualisation", "Cloud", "Data & geospatial"],
+  certificateCategories: ["Machine learning", "Data & analytics", "Cloud", "Geospatial", "Workshops & recognition"],
 
   certificates: [
     {
@@ -234,19 +237,38 @@ window.PORTFOLIO = {
       detail: "Taught by Andrew Ng. Regression, classification and ML foundations.",
       category: "Machine learning",
       verify: "https://coursera.org/verify/ZLEZ8ZS8NDFA",
-      image: "",
-      file: ""
+      image: "assets/certificates/coursera-supervised-ml.jpg",
+      thumb: "assets/certificates/coursera-supervised-ml-thumb.jpg",
+      file: "assets/certificates/coursera-supervised-ml.pdf"
     },
     {
       title: "Data Visualization with Tableau Specialization",
       issuer: "University of California, Davis",
       platform: "Coursera",
       date: "18 April 2023",
-      detail: "Five-course specialization: visual analytics, dashboard design and data storytelling.",
-      category: "Data visualisation",
+      detail: "Five-course specialization covering visual analytics, dashboard design, data storytelling and a capstone project.",
+      category: "Data & analytics",
       verify: "https://coursera.org/verify/specialization/42UMNMRTC3AJ",
-      image: "",
-      file: ""
+      image: "assets/certificates/coursera-tableau-specialization.jpg",
+      thumb: "assets/certificates/coursera-tableau-specialization-thumb.jpg",
+      file: "assets/certificates/coursera-tableau-specialization.pdf"
+    },
+    {
+      title: "Geodata Processing using Python",
+      issuer: "Indian Institute of Remote Sensing (IIRS), ISRO",
+      platform: "",
+      date: "11 March 2023",
+      detail: "Online course, 13 hours 30 minutes, held 20 to 24 February 2023 through the IIRS Nodal Centre at SRM (School of Computing).",
+      category: "Geospatial",
+      verify: "https://certificate.iirs.gov.in",
+      verifyNote: "Copy the certificate number or unique ID below and paste it on the IIRS validation site.",
+      ids: [
+        { label: "Certificate no.", value: "20231131756202" },
+        { label: "Unique ID", value: "e9ff01ea5d9d14eb94986bd4e8e01d46" }
+      ],
+      image: "assets/certificates/iirs-geodata-python.jpg",
+      thumb: "assets/certificates/iirs-geodata-python-thumb.jpg",
+      file: "assets/certificates/iirs-geodata-python.pdf"
     },
     {
       title: "AWS Academy Graduate: Cloud Operations",
@@ -256,8 +278,9 @@ window.PORTFOLIO = {
       detail: "40 hours.",
       category: "Cloud",
       verify: "https://www.credly.com/go/bF8Bl4vy",
-      image: "",
-      file: ""
+      image: "assets/certificates/aws-cloud-operations.jpg",
+      thumb: "assets/certificates/aws-cloud-operations-thumb.jpg",
+      file: "assets/certificates/aws-cloud-operations.pdf"
     },
     {
       title: "AWS Academy Graduate: Machine Learning Foundations",
@@ -267,62 +290,69 @@ window.PORTFOLIO = {
       detail: "20 hours.",
       category: "Machine learning",
       verify: "https://www.credly.com/go/lynuO1Jn",
-      image: "",
-      file: ""
-    },
-    {
-      title: "Geodata Processing using Python",
-      issuer: "Indian Institute of Remote Sensing (IIRS), ISRO",
-      platform: "",
-      date: "11 March 2023",
-      detail: "13.5 hours, conducted 20 to 24 February 2023 via the IIRS Nodal Centre at SRM.",
-      category: "Data & geospatial",
-      verify: "https://certificate.iirs.gov.in",
-      image: "",
-      file: ""
+      image: "assets/certificates/aws-ml-foundations.jpg",
+      thumb: "assets/certificates/aws-ml-foundations-thumb.jpg",
+      file: "assets/certificates/aws-ml-foundations.pdf"
     },
     {
       title: "Database Foundations",
       issuer: "Oracle Academy",
       platform: "",
       date: "27 March 2023",
-      detail: "",
-      category: "Data & geospatial",
+      detail: "Award of course completion.",
+      category: "Data & analytics",
       verify: "",
-      image: "",
+      image: "assets/certificates/oracle-database-foundations.jpg",
+      thumb: "assets/certificates/oracle-database-foundations-thumb.jpg",
       file: ""
     },
-
-    // Verify these, fill in the real details, then set hidden: false
     {
       title: "R Programming",
       issuer: "Johns Hopkins University",
       platform: "Coursera",
-      date: "",
-      detail: "",
-      category: "Machine learning",
-      verify: "",
-      hidden: true
+      date: "22 September 2022",
+      detail: "Online non-credit course from the Department of Biostatistics, Johns Hopkins Bloomberg School of Public Health.",
+      category: "Data & analytics",
+      verify: "https://coursera.org/verify/DH7QCXXDT922",
+      image: "assets/certificates/coursera-r-programming.jpg",
+      thumb: "assets/certificates/coursera-r-programming-thumb.jpg",
+      file: ""
     },
     {
-      title: "Big Data Analytics with Hadoop (workshop)",
+      title: "Paper presentation: Location Based Crime Analysis",
+      issuer: "ICAIR-5.0, Melange Publications with Cihan University",
+      platform: "",
+      date: "22 March 2024",
+      detail: "International Conference on AI for Industrial Revolution 5.0, held at SRM, Kattankulathur.",
+      category: "Workshops & recognition",
+      verify: "",
+      image: "assets/certificates/icair-conference.jpg",
+      thumb: "assets/certificates/icair-conference-thumb.jpg",
+      file: "assets/certificates/icair-conference.pdf"
+    },
+    {
+      title: "Big Data Analytics with Hadoop",
       issuer: "SRM Institute of Science and Technology",
       platform: "",
       date: "29 to 30 September 2022",
-      detail: "",
-      category: "Data & geospatial",
+      detail: "Two-day workshop run by the Department of Data Science and Business Systems, School of Computing.",
+      category: "Workshops & recognition",
       verify: "",
-      hidden: true
+      image: "assets/certificates/srm-hadoop-workshop.jpg",
+      thumb: "assets/certificates/srm-hadoop-workshop-thumb.jpg",
+      file: "assets/certificates/srm-hadoop-workshop.pdf"
     },
     {
       title: "Certificate of Appreciation",
       issuer: "SRM Directorate of Career Centre",
       platform: "",
       date: "",
-      detail: "",
-      category: "Data & geospatial",
+      detail: "For support and contributions to the processes of the Directorate of Career Centre.",
+      category: "Workshops & recognition",
       verify: "",
-      hidden: true
+      image: "assets/certificates/srm-career-centre-appreciation.jpg",
+      thumb: "assets/certificates/srm-career-centre-appreciation-thumb.jpg",
+      file: "assets/certificates/srm-career-centre-appreciation.pdf"
     }
   ],
 

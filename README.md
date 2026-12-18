@@ -12,7 +12,7 @@ All text lives in **`content.js`**. Edit it on github.com (open the file, click 
 |---|---|
 | Add your photo | Upload a portrait as `assets/photo.jpg`, ideally 4:5 and around 1200px tall. It appears automatically. |
 | Add your resume | Upload `assets/resume.pdf`. A Resume button appears in the hero. |
-| Add a certificate | Upload the image or PDF to `assets/certificates/`, then copy an entry in `certificates` in `content.js`. Set `image:` for a preview, `file:` for a PDF and `verify:` for a verification link. |
+| Add a certificate | Upload a JPG preview (about 1600px wide, plus an optional smaller `-thumb.jpg`) and the PDF to `assets/certificates/`. Then copy an entry in `certificates` in `content.js`. Use `image`/`thumb` for the previews, `file` for the PDF, `verify` for the verification link and `ids` for codes visitors can copy. |
 | Add a project | Copy an entry in `projects`. Use `links: [{ label: "GitHub", url: "..." }]` to add links. |
 | Add a skill | Add `["Name", "core" / "working" / "exploring"]` to a group in `skills`. |
 | Hide anything | Add `hidden: true` to it. |

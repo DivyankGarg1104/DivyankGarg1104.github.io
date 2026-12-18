@@ -114,7 +114,7 @@
         <p class="talk__venue">${esc(r.venue)}</p>
         <p>${esc(r.summary)}</p>
         <p class="talk__host">${esc(r.host)}</p>
-        ${r.link ? `<p><a class="btn" href="${esc(r.link)}" target="_blank" rel="noopener">Read more ${icon.ext}</a></p>` : ""}
+        ${r.link || r.certificate ? `<p class="talk__actions">${r.certificate ? `<button class="btn" data-open-src="${esc(r.certificate)}">View certificate</button>` : ""}${r.link ? `<a class="btn" href="${esc(r.link)}" target="_blank" rel="noopener">Read more ${icon.ext}</a>` : ""}</p>` : ""}
       </article>`).join("")}
     <div class="panel fx">
       <h3 class="minor">Learning now</h3>
@@ -126,24 +126,30 @@
   // Certificates
   const CAT_ICON = {
     "Machine learning": '<svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 6.8l3.3 4M7 17.2l3.3-4M14 12h3"/></svg>',
-    "Data visualisation": '<svg viewBox="0 0 24 24"><path d="M5 20V11M10 20V5M15 20v-7M20 20V9"/></svg>',
+    "Data & analytics": '<svg viewBox="0 0 24 24"><path d="M5 20V11M10 20V5M15 20v-7M20 20V9"/></svg>',
     "Cloud": '<svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></svg>',
-    "Data & geospatial": '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>'
+    "Geospatial": '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg>',
+    "Workshops & recognition": '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>'
   };
+  const copyIcon = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>';
+  const idRows = (ids) => ids && ids.length ? `<ul class="ids">${ids.map((d) => `
+      <li><span class="ids__label">${esc(d.label)}</span><code class="ids__val" title="${esc(d.value)}">${esc(d.value)}</code>
+      <button class="copy" type="button" data-copy="${esc(d.value)}" aria-label="Copy ${esc(d.label)}">${copyIcon}<span>Copy</span></button></li>`).join("")}</ul>` : "";
   const certs = visible(D.certificates);
   const cats = D.certificateCategories.filter((c) => certs.some((x) => x.category === c));
   $("#cert-filters").innerHTML = ["All", ...cats].map((c, i) => `<button class="chip" aria-pressed="${i === 0}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
-  $("#cert-list").innerHTML = certs.map((c) => `
-    <li class="cert" data-cat="${esc(c.category)}">
+  $("#cert-list").innerHTML = certs.map((c, i) => `
+    <li class="cert" data-cat="${esc(c.category)}" data-i="${i}">
       ${c.image
-        ? `<button class="cert__thumb" data-full="${esc(c.image)}" aria-label="View certificate: ${esc(c.title)}"><img src="${esc(c.image)}" alt="" loading="lazy" draggable="false"></button>`
+        ? `<button class="cert__thumb" data-open="${i}" aria-label="Open certificate: ${esc(c.title)}"><img src="${esc(c.thumb || c.image)}" alt="" loading="lazy" draggable="false"><span class="cert__zoom">View certificate</span></button>`
         : `<span class="cert__badge" aria-hidden="true">${CAT_ICON[c.category] || ""}</span>`}
       <p class="cert__issuer">${esc(c.issuer)}${c.platform ? `, via ${esc(c.platform)}` : ""}</p>
       <h3 class="cert__title">${esc(c.title)}</h3>
       ${c.detail ? `<p class="cert__detail">${esc(c.detail)}</p>` : ""}
+      ${idRows(c.ids)}
       <div class="cert__foot">
         <time>${esc(c.date)}</time>
-        <span>${c.verify ? `<a href="${esc(c.verify)}" target="_blank" rel="noopener">Verify</a>` : ""}${c.file ? `${c.verify ? " &nbsp; " : ""}<a href="${esc(c.file)}" target="_blank" rel="noopener">View</a>` : ""}</span>
+        <span class="cert__links">${c.image ? `<button class="linkbtn" data-open="${i}">View</button>` : ""}${c.verify ? `<a href="${esc(c.verify)}" target="_blank" rel="noopener">Verify</a>` : ""}</span>
       </div>
     </li>`).join("");
 
@@ -203,25 +209,82 @@
   $("#cert-prev").addEventListener("click", () => rail.scrollBy({ left: -stepW() }));
   $("#cert-next").addEventListener("click", () => rail.scrollBy({ left: stepW() }));
   let drag = null;
-  rail.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.target.closest("a,button")) return; drag = { x: e.clientX, left: rail.scrollLeft, moved: false }; });
+  rail.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.target.closest("a,.copy,.linkbtn")) return; drag = { x: e.clientX, left: rail.scrollLeft, moved: false }; });
   window.addEventListener("pointermove", (e) => {
     if (!drag) return; const dx = e.clientX - drag.x;
     if (Math.abs(dx) > 4) { drag.moved = true; rail.classList.add("is-drag"); }
     rail.scrollLeft = drag.left - dx;
   });
   window.addEventListener("pointerup", () => {
-    if (!drag) return; rail.classList.remove("is-drag");
+    if (!drag) return; rail.classList.remove("is-drag"); if (drag.moved) suppressClick = true;
     const w = stepW(); rail.scrollTo({ left: Math.round(rail.scrollLeft / w) * w }); drag = null;
   });
-  // Certificate image viewer
+  // Certificate viewer
   const viewer = $("#viewer");
+  let vIndex = 0, suppressClick = false;
+  const shown = () => $$("#cert-list .cert:not([hidden])").map((li) => +li.dataset.i).filter((i) => certs[i].image);
+  function openCert(i) {
+    const c = certs[i]; if (!c || !c.image) return;
+    vIndex = i;
+    const img = $("#viewer-img");
+    img.classList.remove("is-ready");
+    img.onload = () => img.classList.add("is-ready");
+    img.src = c.image; img.alt = `Certificate: ${c.title}`;
+    $("#viewer-issuer").textContent = c.issuer + (c.platform ? `, via ${c.platform}` : "");
+    $("#viewer-title").textContent = c.title;
+    $("#viewer-meta").innerHTML = `
+      ${c.date ? `<p class="viewer__date">${esc(c.date)}</p>` : ""}
+      ${c.detail ? `<p>${esc(c.detail)}</p>` : ""}
+      ${c.verifyNote ? `<p class="viewer__note">${esc(c.verifyNote)}</p>` : ""}
+      ${idRows(c.ids)}
+      <div class="viewer__actions">
+        ${c.verify ? `<a class="btn btn--primary" href="${esc(c.verify)}" target="_blank" rel="noopener">Verify ${icon.ext}</a>` : ""}
+        ${c.file ? `<a class="btn" href="${esc(c.file)}" target="_blank" rel="noopener">Open PDF ${icon.ext}</a>` : ""}
+        <a class="btn" href="${esc(c.image)}" target="_blank" rel="noopener">Full size ${icon.ext}</a>
+      </div>`;
+    const list = shown(), pos = list.indexOf(i);
+    $("#viewer-count").textContent = list.length > 1 ? `${pos + 1} of ${list.length}` : "";
+    $("#viewer-prev").hidden = $("#viewer-next").hidden = list.length < 2;
+    if (!viewer.open) { viewer.showModal(); window.__lenis && window.__lenis.stop(); }
+  }
+  const step = (d) => { const list = shown(), pos = list.indexOf(vIndex); if (list.length) openCert(list[(pos + d + list.length) % list.length]); };
+  $("#viewer-prev").addEventListener("click", () => step(-1));
+  $("#viewer-next").addEventListener("click", () => step(1));
+  viewer.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+  const closeViewer = () => viewer.close();
+  $("#viewer-close").addEventListener("click", closeViewer);
+  viewer.addEventListener("click", (e) => { if (e.target === viewer) closeViewer(); });
+  viewer.addEventListener("close", () => window.__lenis && window.__lenis.start());
+  // swipe between certificates on touch screens
+  let sx = null;
+  $("#viewer-stage").addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
+  $("#viewer-stage").addEventListener("touchend", (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); sx = null; });
+
+  // Click anywhere on a card (except its links) to open it
   $("#cert-list").addEventListener("click", (ev) => {
-    const t = ev.target.closest(".cert__thumb"); if (!t) return;
-    $("#viewer-img").src = t.dataset.full; $("#viewer-img").alt = t.getAttribute("aria-label");
-    viewer.showModal();
+    if (suppressClick) { suppressClick = false; return; }
+    if (ev.target.closest("a, .copy")) return;
+    const li = ev.target.closest(".cert"); if (li) openCert(+li.dataset.i);
   });
-  $("#viewer-close").addEventListener("click", () => viewer.close());
-  viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+  // Research card button opens the matching certificate
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-open-src]"); if (!b) return;
+    const i = certs.findIndex((c) => c.image === b.dataset.openSrc); if (i > -1) openCert(i);
+  });
+
+  // Copy buttons
+  async function copyText(t) {
+    try { await navigator.clipboard.writeText(t); return true; }
+    catch { const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok; }
+  }
+  document.addEventListener("click", async (ev) => {
+    const b = ev.target.closest(".copy"); if (!b) return;
+    ev.stopPropagation();
+    const ok = await copyText(b.dataset.copy);
+    const label = b.querySelector("span");
+    b.classList.toggle("is-done", ok); label.textContent = ok ? "Copied" : "Press Ctrl+C";
+    clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("is-done"); label.textContent = "Copy"; }, 1800);
+  });
 
   // Skill level focus
   $("#skill-filters").addEventListener("click", (ev) => {
