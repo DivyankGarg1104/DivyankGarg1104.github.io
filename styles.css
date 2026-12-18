@@ -532,3 +532,30 @@ main, .nav { position: relative; z-index: 2; }
   .cert__foot { padding-top: .8rem; }
   .certs__pin .exp__bar { margin-top: 1.25rem; flex: none; }
 }
+
+/* ---------- Featured project (CronHire) ---------- */
+.card--featured { position: relative; top: 0; min-height: 0; }
+@media (min-width: 861px) { .card--featured { position: relative; } }
+.card__tagline { font-size: clamp(1.1rem, 1.8vw, 1.35rem); line-height: 1.45; letter-spacing: -0.01em; color: var(--text); max-width: 46rem; margin: -1rem 0 2rem; }
+.card__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-bottom: 2.5rem; }
+.card__stats li { padding: 1.1rem 1.25rem; border-radius: var(--r-m); background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.card__stats b { display: block; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 650; letter-spacing: -0.04em; line-height: 1; margin-bottom: .45rem; }
+.card__stats span { color: var(--muted); font-size: .88rem; line-height: 1.4; display: block; }
+.card__sections { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; }
+.card__sec h4, .card__stack h4 { font-size: .85rem; font-weight: 500; color: var(--teal); margin-bottom: .75rem; }
+.card__sec p, .card__sec li { color: #C9D0DC; font-size: .97rem; line-height: 1.55; }
+.card__sec li { position: relative; padding-left: 1.2rem; margin-bottom: .55rem; }
+.card__sec li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--indigo); }
+.card__stack { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.card__stackrow { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; align-items: start; padding: .55rem 0; }
+.card__stackrow > span { color: var(--muted); font-size: .9rem; padding-top: .3rem; }
+.card__stackrow .tags { margin: 0; }
+.card--featured .card__links { margin-top: 2rem; }
+@media (max-width: 860px) {
+  .card__sections { grid-template-columns: 1fr; gap: 1.75rem; }
+  .card__stats { grid-template-columns: 1fr; }
+  .card__stats li { display: flex; align-items: baseline; gap: .9rem; }
+  .card__stats b { margin: 0; flex: none; min-width: 4.5ch; }
+  .card__stackrow { grid-template-columns: 1fr; gap: .45rem; }
+  .card__tagline { margin-top: -.5rem; }
+}

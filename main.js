@@ -87,8 +87,26 @@
   $("#exp-total").textContent = pad(slides.length);
 
   // Projects
+  const projectBody = (p) => p.featured ? `
+      ${p.tagline ? `<p class="card__tagline">${esc(p.tagline)}</p>` : ""}
+      ${p.highlights ? `<ul class="card__stats">${p.highlights.map((h) => `<li><b class="grad">${esc(h.value)}</b><span>${esc(h.label)}</span></li>`).join("")}</ul>` : ""}
+      <div class="card__sections">
+        ${(p.sections || []).map((sec) => `
+          <div class="card__sec">
+            <h4>${esc(sec.title)}</h4>
+            ${sec.text ? `<p>${esc(sec.text)}</p>` : ""}
+            ${sec.list ? `<ul>${sec.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          </div>`).join("")}
+      </div>
+      ${p.stack ? `<div class="card__stack"><h4>Tech stack</h4>${p.stack.map((g) => `<div class="card__stackrow"><span>${esc(g.group)}</span>${tags(g.items)}</div>`).join("")}</div>` : ""}` : `
+      <div class="card__story">
+        <div><h4>Problem</h4><p>${esc(p.problem)}</p></div>
+        <div><h4>Approach</h4><ul>${p.approach.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>
+        <div><h4>Outcome</h4><p>${esc(p.outcome)}</p></div>
+      </div>
+      ${tags(p.tech)}`;
   $("#project-list").innerHTML = visible(D.projects).map((p) => `
-    <article class="card">
+    <article class="card${p.featured ? " card--featured" : ""}">
       <header class="card__head">
         <div>
           <p class="card__kind">${esc(p.kind)}${p.dates ? `, ${esc(p.dates)}` : ""}</p>
@@ -96,13 +114,8 @@
         </div>
         <span class="status ${["In progress", "Launching", "Live"].includes(p.status) ? "status--live" : ""}">${esc(p.status)}</span>
       </header>
-      <div class="card__story">
-        <div><h4>Problem</h4><p>${esc(p.problem)}</p></div>
-        <div><h4>Approach</h4><ul>${p.approach.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>
-        <div><h4>Outcome</h4><p>${esc(p.outcome)}</p></div>
-      </div>
-      ${tags(p.tech)}
-      ${p.links && p.links.length ? `<div class="card__links">${p.links.map((l) => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ${icon.ext}</a>`).join("")}</div>` : ""}
+      ${projectBody(p)}
+      ${p.links && p.links.length ? `<div class="card__links">${p.links.map((l) => `<a class="btn btn--primary" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ${icon.ext}</a>`).join("")}</div>` : ""}
     </article>`).join("");
 
   // Research & learning
@@ -467,7 +480,7 @@
     // Projects: earlier cards sink back as the next one slides over
     const cards = $$(".card");
     cards.forEach((c, i) => {
-      if (i === cards.length - 1) return;
+      if (i === cards.length - 1 || c.classList.contains("card--featured")) return;
       gsap.to(c, { scale: 0.92, opacity: 0.45, ease: "none",
         scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top 7rem", scrub: true } });
     });

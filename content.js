@@ -150,20 +150,59 @@ window.PORTFOLIO = {
   projects: [
     {
       title: "CronHire",
-      kind: "Founder project, Udaivya Technologies",
+      kind: "AI job-search platform I designed and built",
       dates: "2026",
-      status: "Launching",
-      problem:
-        "Job hunting means rewriting the same CV and cover letter for every role and losing track of applications. Recruiters, meanwhile, struggle to find candidates who are actually looking.",
-      approach: [
-        "Designed and built cronhire.com end to end using AI-assisted development.",
-        "Job seekers get AI job matching, a CV and cover letter tailored to each role, and an application tracker.",
-        "Employers and recruiters subscribe to find candidates who have opted in to be discovered.",
-        "Subscription plans (monthly to yearly) with Razorpay for India and Stripe for international customers in USD."
+      status: "Live",
+      featured: true,
+      tagline:
+        "While job hunting myself, I was spending more time rewriting CVs, re-checking the same boards and tracking applications in spreadsheets than actually applying. So I built the tool I wished I had.",
+      highlights: [
+        { value: "19", label: "job boards and career sites searched" },
+        { value: "8,000+", label: "automated tests" },
+        { value: "2", label: "products on one platform: job seekers and recruiters" }
       ],
-      outcome:
-        "A live SaaS job-search and hiring platform at cronhire.com, run under my company Udaivya Technologies and preparing for launch.",
-      tech: ["AI job matching", "Generative AI", "SaaS", "Subscriptions", "Razorpay", "Stripe"],
+      sections: [
+        {
+          title: "Vision",
+          text: "Job searching should be about finding the right role, not about repetitive admin. CronHire gives every job seeker a smart, honest assistant that does the searching and paperwork, so they can spend their energy on applying and preparing."
+        },
+        {
+          title: "Mission",
+          list: [
+            "Bring postings from many sources into one place, without duplicates.",
+            "Score every job against the person's own profile, and explain why.",
+            "Write a tailored CV and cover letter for a role in one click.",
+            "Track every application from first look to outcome.",
+            "Help recruiters reach candidates who have chosen to be found."
+          ]
+        },
+        {
+          title: "What it does",
+          list: [
+            "Searches 19 job boards and employer career sites on a schedule, collapses duplicates and scores each job for each user.",
+            "Uses AI to explain match scores, tailor CVs, draft cover letters, parse resumes and read employer replies.",
+            "A separate recruiter site (hire.cronhire.com) where verified employers post jobs, find opted-in candidates and track them to hire.",
+            "Subscription plans, accounts with Google or GitHub sign-in, and an admin console."
+          ]
+        },
+        {
+          title: "How I built it",
+          list: [
+            "Built end to end with AI as my pair programmer: I made the product, architecture and design decisions and used AI coding tools to move fast without cutting corners.",
+            "A multi-provider LLM router (Anthropic, Gemini, Groq and OpenAI-compatible APIs) where every AI feature has a non-AI fallback, so the product never breaks when a model is unavailable.",
+            "Local semantic matching with ONNX embeddings, with TF-IDF as a fallback, so matching costs nothing per request.",
+            "Runs on an Oracle Cloud arm64 VM in Docker, behind a Cloudflare Tunnel, with Cloudflare Access guarding the admin area.",
+            "Separate development and live environments, with CI that builds for both amd64 and arm64 and runs more than 8,000 tests."
+          ]
+        }
+      ],
+      stack: [
+        { group: "Backend", items: ["Python 3.11", "FastAPI", "SQLModel", "Alembic", "SQLite (WAL)", "APScheduler"] },
+        { group: "AI & matching", items: ["LLM APIs", "Anthropic", "Gemini", "Groq", "ONNX embeddings (fastembed)", "TF-IDF", "RapidFuzz"] },
+        { group: "Frontend", items: ["Server-rendered Jinja", "Vanilla JavaScript", "Custom CSS design system"] },
+        { group: "Cloud & DevOps", items: ["Oracle Cloud (arm64)", "Docker Compose", "Cloudflare Tunnel", "Cloudflare Access", "Caddy", "GitHub Actions"] },
+        { group: "Security", items: ["Argon2id passwords", "Google & GitHub OAuth", "Per-user data isolation"] }
+      ],
       links: [{ label: "Visit cronhire.com", url: "https://cronhire.com" }]
     },
     {
